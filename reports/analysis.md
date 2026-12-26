@@ -19,26 +19,26 @@ algorithm. All features were then standardised using `StandardScaler`,
 transforming them to zero mean and unit variance, which prevents features
 with larger numeric ranges from dominating the distance calculations.
 
-The optimal number of clusters was determined by combining:
+We compared candidate cluster counts using two diagnostics.
 
 - **The Elbow Method**, which plots within-cluster inertia against K.
 - **The Silhouette Score**, which measures cluster cohesion and separation.
 
-The elbow curve showed a visible bend at **K=4**, and the silhouette
-analysis confirmed K=4 as a strong choice (**score: 0.262**), balancing
-interpretability and statistical validity. Each cluster was subsequently
+We used **K=4** as an interpretable working partition. A silhouette near
+0.262 indicates overlap. Label-encoding borough and room type assigns
+arbitrary distances to nominal categories. Compare with one-hot encoding
+before treating these groups as stable. Each cluster was subsequently
 profiled by computing mean values of key variables and examining
 distributions of room type and borough.
 
 ![Elbow Method](../visuals/elbow_plot.png)
 
 *Figure 1: Elbow Method — Inertia vs Number of Clusters (K). The curve bends
-at K=4, indicating the optimal cluster count.*
+near K=4.*
 
 ![Silhouette Scores](../visuals/silhouette_plot.png)
 
-*Figure 2: Silhouette Scores by K. K=4 achieves a score of 0.262, confirming
-it as the optimal number of clusters.*
+*Figure 2: Silhouette Scores by K. The choice of four clusters is exploratory.*
 
 ## 2. Clustering Results
 
