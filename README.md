@@ -52,7 +52,9 @@ segments by price, room type, and borough.
   reviews per month, availability (365-day), host listing count, neighbourhood
   group, and room type (categoricals label-encoded).
 - **Model selection**: Elbow Method (inertia) and Silhouette Score across K=2–10.
-- **Chosen K**: **4**, with a **silhouette score of ≈0.262**.
+- **Chosen K**: **4**. A silhouette near 0.262 indicates overlapping groups. No unique optimal K is established.
+
+Run `python scripts/smoke_test.py` after installing dependencies. It checks the row order and features of the saved assignments, recomputes their silhouette, and reports agreement with a fresh fit using an adjusted Rand index. This comparison uses the same observations for fitting and description.
 
 <div align="center">
 
